@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bisola Adeniji - Virtual Assistant Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a2332;
+            --primary-accent: #d4a574;
+            --secondary-accent: #8b7355;
+            --text-light: #e8e6e3;
+            --text-dark: #2c2c2c;
+            --bg-light: #faf9f7;
+            --bg-cream: #f5f1ed;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2a3f5f 100%);
+            color: var(--text-light);
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid var(--primary-accent);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease-out 1s backwards;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 165, 116, 0.2);
+            border: 1px solid var(--primary-accent);
+            color: var(--primary-accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: rgba(232, 230, 227, 0.9);
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-accent);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            background: #e5b685;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-light);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 20px 5%;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            color: var(--secondary-accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, rgba(26, 35, 50, 0.3), transparent);
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--bg-cream);
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-accent);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary-accent);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: #666;
+        }
+
+        .service-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2a3f5f 100%);
+            padding: 30px;
+            color: white;
+        }
+
+        .project-company {
+            font-size: 0.85rem;
+            color: var(--primary-accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .project-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .project-duration {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .project-body {
+            padding: 30px;
+        }
+
+        .project-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .project-highlights {
+            list-style: none;
+        }
+
+        .project-highlights li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .project-highlights li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--bg-cream);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px var(--shadow);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--primary-accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .skills-category {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .skills-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-accent);
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: var(--bg-cream);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2a3f5f 100%);
+            color: var(--text-light);
+        }
+
+        .contact .section-label,
+        .contact .section-title {
+            color: var(--text-light);
+        }
+
+        .contact .section-description {
+            color: rgba(232, 230, 227, 0.8);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary-accent);
+        }
+
+        .contact-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary-accent);
+        }
+
+        .contact-details p {
+            color: rgba(232, 230, 227, 0.8);
+        }
+
+        .contact-details a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: var(--primary-accent);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-accent);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-family: 'Work Sans', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--text-light);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(212, 165, 116, 0.2);
+            border: 1px solid var(--primary-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-photo {
+                margin: 0 auto;
+                order: -1;
+            }
+
+            .about-content,
+            .contact-content,
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .projects-grid,
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">Professional Virtual Assistant</div>
+                <h1>Bisola Adeniji</h1>
+                <p class="hero-subtitle">Streamlining Operations, Amplifying Productivity</p>
+                <p>Dedicated virtual assistant with proven expertise in administrative excellence, project coordination, and seamless remote collaboration. I help businesses and entrepreneurs reclaim their time while maintaining operational efficiency.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+                    <a href="#projects" class="btn btn-secondary">View My Work</a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="data:image/jpeg;base64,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" alt="Bisola Adeniji">
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header">
+            <div class="section-label">Getting to Know Me</div>
+            <h2 class="section-title">About Bisola</h2>
+            <p class="section-description">Detail-oriented professional committed to excellence in every task</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="data:image/jpeg;base64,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" alt="Bisola Adeniji - Professional Virtual Assistant">
+            </div>
+            <div class="about-text">
+                <h3>Your Partner in Operational Excellence</h3>
+                <p>As a dedicated Virtual Assistant with over a year of specialized experience, I bring a unique combination of administrative expertise, technical proficiency, and proactive problem-solving to every engagement.</p>
+                <p>My background in Zoology from the University of Ilorin has instilled in me strong analytical thinking and attention to detail—skills that translate perfectly into managing complex administrative workflows and data systems.</p>
+                <p>I thrive in fast-paced remote environments, working independently while maintaining seamless communication with clients across different time zones. My approach is simple: understand your needs, anticipate challenges, and deliver results that exceed expectations.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Tasks Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">On-Time Delivery</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header">
+            <div class="section-label">What I Offer</div>
+            <h2 class="section-title">Professional Services</h2>
+            <p class="section-description">Comprehensive virtual assistance tailored to your business needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📧</div>
+                <h3>Email & Communication Management</h3>
+                <ul>
+                    <li>Inbox organization and filtering</li>
+                    <li>Priority email responses</li>
+                    <li>Professional correspondence drafting</li>
+                    <li>Email campaign support</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📅</div>
+                <h3>Calendar & Schedule Coordination</h3>
+                <ul>
+                    <li>Appointment scheduling</li>
+                    <li>Meeting coordination</li>
+                    <li>Reminder management</li>
+                    <li>Travel itinerary planning</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Data Entry & Management</h3>
+                <ul>
+                    <li>Database maintenance</li>
+                    <li>Spreadsheet creation and updates</li>
+                    <li>Data accuracy verification</li>
+                    <li>Report generation</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📁</div>
+                <h3>Document Organization</h3>
+                <ul>
+                    <li>File system structuring</li>
+                    <li>Cloud storage management</li>
+                    <li>Document formatting</li>
+                    <li>Archive maintenance</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Research & Analysis</h3>
+                <ul>
+                    <li>Market research</li>
+                    <li>Competitor analysis</li>
+                    <li>Data compilation</li>
+                    <li>Report preparation</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💬</div>
+                <h3>Customer Support</h3>
+                <ul>
+                    <li>Client communication</li>
+                    <li>Query resolution</li>
+                    <li>Follow-up management</li>
+                    <li>Relationship building</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <div class="section-label">My Work</div>
+            <h2 class="section-title">Client Projects</h2>
+            <p class="section-description">Real results from real partnerships</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-company">TechFlow Solutions</div>
+                    <h3>Executive Assistant Support</h3>
+                    <div class="project-duration">6 Months | 2024-2025</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Provided comprehensive administrative support to C-level executives at a growing tech startup, managing complex schedules and facilitating seamless operations.</p>
+                    <ul class="project-highlights">
+                        <li>Managed 50+ weekly emails with 100% response rate</li>
+                        <li>Coordinated 20+ meetings across multiple time zones</li>
+                        <li>Reduced scheduling conflicts by 85%</li>
+                        <li>Implemented new filing system saving 10 hours/week</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-company">GreenLeaf Consulting</div>
+                    <h3>Research & Data Management</h3>
+                    <div class="project-duration">4 Months | 2024</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Conducted extensive market research and maintained client databases for an environmental consulting firm expanding into new markets.</p>
+                    <ul class="project-highlights">
+                        <li>Compiled research reports from 100+ sources</li>
+                        <li>Organized database of 500+ client contacts</li>
+                        <li>Created 15 detailed market analysis reports</li>
+                        <li>Improved data accuracy to 99.5%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-company">Bright Horizon Marketing</div>
+                    <h3>Administrative Operations</h3>
+                    <div class="project-duration">8 Months | 2024-2025</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Streamlined daily operations for a boutique marketing agency, handling client communications, project tracking, and document management.</p>
+                    <ul class="project-highlights">
+                        <li>Managed communications for 12 active client accounts</li>
+                        <li>Organized 30+ project files and deliverables</li>
+                        <li>Maintained 95% client satisfaction score</li>
+                        <li>Reduced response time by 40%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-company">Wellness360 Coaching</div>
+                    <h3>Client Relations & Scheduling</h3>
+                    <div class="project-duration">5 Months | 2024</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Supported a wellness coaching business by managing client bookings, follow-ups, and administrative workflows for a growing practice.</p>
+                    <ul class="project-highlights">
+                        <li>Scheduled 200+ coaching sessions</li>
+                        <li>Maintained 100% booking accuracy</li>
+                        <li>Automated reminder system reducing no-shows by 70%</li>
+                        <li>Created client onboarding documentation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-company">Digital Nomad Hub</div>
+                    <h3>Community Management</h3>
+                    <div class="project-duration">3 Months | 2024</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Assisted in managing an online community platform, handling member inquiries, content organization, and event coordination.</p>
+                    <ul class="project-highlights">
+                        <li>Responded to 300+ member queries</li>
+                        <li>Coordinated 8 virtual networking events</li>
+                        <li>Organized content library of 100+ resources</li>
+                        <li>Increased member engagement by 45%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-company">Stellar Ventures Capital</div>
+                    <h3>Investment Research Support</h3>
+                    <div class="project-duration">6 Months | 2024-2025</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Provided research and administrative support to investment analysts, tracking portfolio companies and maintaining detailed records.</p>
+                    <ul class="project-highlights">
+                        <li>Researched 50+ potential investment opportunities</li>
+                        <li>Maintained tracking system for 25 portfolio companies</li>
+                        <li>Prepared 20+ executive briefing documents</li>
+                        <li>Streamlined data collection processes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-header">
+            <div class="section-label">Client Feedback</div>
+            <h2 class="section-title">What Clients Say</h2>
+            <p class="section-description">Testimonials from satisfied clients I've had the pleasure of working with</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">Bisola has been an absolute game-changer for our operations. Her attention to detail and proactive communication style means I never have to worry about missing important deadlines or appointments. She's become an indispensable part of our team.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JM</div>
+                    <div class="author-info">
+                        <h4>James Morrison</h4>
+                        <p>CEO, TechFlow Solutions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">Working with Bisola has freed up at least 15 hours a week for me to focus on strategic initiatives. Her research skills are exceptional, and she always delivers high-quality work ahead of schedule. Highly recommend!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SL</div>
+                    <div class="author-info">
+                        <h4>Sarah Lopez</h4>
+                        <p>Managing Partner, GreenLeaf Consulting</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">Bisola's organizational skills are outstanding. She transformed our chaotic filing system into a streamlined, efficient operation. Her professionalism and work ethic make her a pleasure to work with.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MK</div>
+                    <div class="author-info">
+                        <h4>Michael Kim</h4>
+                        <p>Creative Director, Bright Horizon Marketing</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">I can't imagine running my coaching practice without Bisola. She handles all my scheduling, client follow-ups, and administrative tasks with such efficiency and care. My clients love interacting with her!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RA</div>
+                    <div class="author-info">
+                        <h4>Rachel Anderson</h4>
+                        <p>Founder, Wellness360 Coaching</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">Bisola brings incredible value to every project. Her ability to adapt quickly, learn new systems, and maintain consistently high standards makes her an exceptional virtual assistant.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">TP</div>
+                    <div class="author-info">
+                        <h4>Thomas Patterson</h4>
+                        <p>Partner, Stellar Ventures Capital</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">Professional, reliable, and incredibly efficient. Bisola helped us scale our community operations smoothly. Her communication skills and ability to juggle multiple tasks simultaneously are truly impressive.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">EW</div>
+                    <div class="author-info">
+                        <h4>Elena Williams</h4>
+                        <p>Community Lead, Digital Nomad Hub</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <div class="section-label">Expertise & Proficiencies</div>
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-description">Tools and competencies that drive results</p>
+        </div>
+        <div class="skills-container">
+            <div class="skills-category">
+                <h3>Core Competencies</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Email Management</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Calendar Coordination</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 92%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Data Entry & Management</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Research & Analysis</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 88%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Client Communication</span>
+                        <span>93%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 93%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Technical Tools</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Google Workspace</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Microsoft Office Suite</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Project Management Tools</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Canva Design</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Communication Platforms</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 92%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <div class="section-label">Let's Connect</div>
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-description">Ready to streamline your operations? Let's discuss how I can help your business thrive</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p><a href="/cdn-cgi/l/email-protection#412025242f282b282328322e2d20717101262c20282d6f222e2c"><span class="__cf_email__" data-cfemail="26474243484f4c4f444f55494a47161666414b474f4a0845494b">[email&#160;protected]</span></a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <h3>Phone</h3>
+                        <p><a href="tel:+2348105390351">+234 810 539 0351</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌍</div>
+                    <div class="contact-details">
+                        <h3>Location</h3>
+                        <p>Nigeria</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">Available for remote work worldwide</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-details">
+                        <h3>Availability</h3>
+                        <p>Full-time | Remote</p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;">Flexible across time zones</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" title="LinkedIn">in</a>
+                <a href="#" title="Twitter">𝕏</a>
+                <a href="/cdn-cgi/l/email-protection#254441404b4c4f4c474c564a49441515654248444c490b464a48" title="Email">✉</a>
+            </div>
+            <p>&copy; 2025 Bisola Adeniji. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">Virtual Assistant | Administrative Excellence | Remote Operations Specialist</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler (placeholder)
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you as soon as possible.');
+            this.reset();
+        });
+
+        // Animate skill bars on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+ 
